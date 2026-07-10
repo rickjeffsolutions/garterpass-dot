@@ -1,0 +1,85 @@
+# garterpass-dot .gitignore
+# started this at like 11pm and it's now 2am. fun times.
+
+# --- secrets / env ---
+.env
+.env.local
+.env.*.local
+.env.production
+config/secrets.yml
+# TODO: move these to vault, Priya keeps yelling at me about it
+secrets.json
+*.pem
+*.key
+
+# --- field survey data (DO NOT COMMIT, seriously) ---
+# Marcus uploaded 400mb of csvs directly last April and broke the repo
+surveys/raw/*.csv
+field_data/**/*.csv
+site_visits_*.csv
+transect_logs/
+# дата съемки не нужна в гите -- only in S3
+gps_tracks/*.gpx
+gps_tracks/*.kml
+
+# --- permit PDFs (the big ones -- anything under ~5mb is probably ok) ---
+# CDOT sends us these monster scanned PDFs, 200mb each, no idea why
+permits/large/
+*.permit.pdf
+EIS_*.pdf
+BiOp_*.pdf
+# CR-2291: figure out a size-based rule here eventually, for now just blanket ignore
+FHWA_approval_*.pdf
+Section7_consultation*.pdf
+
+# --- node stuff, obviously ---
+node_modules/
+.npm
+.yarn/cache
+.yarn/unplugged
+.pnp.*
+
+# --- build output ---
+dist/
+build/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+# 不要把日志传上去，已经发生过两次了
+
+# --- OS garbage ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# --- editor ---
+.idea/
+.vscode/settings.json
+*.sublime-workspace
+# keep .vscode/extensions.json though, that one's useful
+
+# --- test artifacts ---
+coverage/
+.nyc_output/
+test/fixtures/generated/
+# TODO: ask Devon about why jest is dumping snapshots into /tmp/garterpass
+/tmp/
+
+# --- misc project stuff ---
+scratch/
+notes_personal/
+# TODO #441 -- wire up the habitat model output properly before demo
+model_output/raw/
+*.shp
+*.dbf
+*.shx
+# shapefile hell, bin them all
